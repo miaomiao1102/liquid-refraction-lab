@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Liquid Effect
 
-## Getting Started
+鼠标驱动的液态折射交互效果。内容压在实时模拟的液态表面下，鼠标移动产生波纹折射。
 
-First, run the development server:
+基于 [StarKnightt/liquid-effect-animation](https://github.com/StarKnightt/liquid-effect-animation) 开源项目。
+
+## 启动
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 两个路由
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| 路由 | 说明 |
+|------|------|
+| `localhost:3000` | 文字版，编辑 `app/page.tsx` 改内容 |
+| `localhost:3000/demo?img=/文件名` | 图片版，换 `?img=` 参数切换图片 |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 怎么换图片
 
-## Learn More
+1. 把图片放进 `public/` 目录
+2. 访问 `localhost:3000/demo?img=/你的文件名.jpg`
 
-To learn more about Next.js, take a look at the following resources:
+例：放了 `silk.jpg` → 访问 `localhost:3000/demo?img=/silk.jpg`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+注意文件扩展名要对上（`.jpeg` 和 `.jpg` 不一样）。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 怎么改文字版内容
 
-## Deploy on Vercel
+编辑 `app/page.tsx`：
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```tsx
+<LiquidEffectAnimation
+  text={["第一行", "第二行"]}   // 主标题，每行一个元素
+  subText="副标题"               // 标题上方小字
+  tagline="底部说明文字"         // 标题下方小字
+  backgroundColor="#fafafa"
+  textColor="#1d1d1f"
+/>
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 关键参数
+
+两个文件里各有一套，分别控制文字版和图片版：
+
+- `components/ui/liquid-effect-animation.tsx` → 文字版
+- `app/demo/page.tsx` → 图片版
+
+| 参数 | 值 | 说明 |
+|------|----|------|
+| `metalness` | `0.35` | 金属感，调高更像镜面 |
+| `roughness` | `0.45` | 粗糙度，调低更光滑 |
+| `displacementScale` | `2` | 折射扭曲幅度 |
+
+## 适合放进液态的图片类型
+
+效果好的底图特征：高对比度、深色背景、有机形态、smooth 渐变。
+
+经过测试效果好的方向：
+- 液态金属 blob（深色背景）
+- 烟雾人像剪影
+- macOS 风格渐变壁纸
+- 水面 caustic 光斑
+- 虹彩/油膜质感
+- chrome 人像雕塑
