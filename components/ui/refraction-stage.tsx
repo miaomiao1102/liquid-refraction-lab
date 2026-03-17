@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useCallback } from "react"
 
-interface LiquidEffectAnimationProps {
+interface RefractionStageProps {
   text?: string[]
   subText?: string
   tagline?: string
@@ -10,13 +10,13 @@ interface LiquidEffectAnimationProps {
   textColor?: string
 }
 
-export function LiquidEffectAnimation({
-  text = ["Liquid", "Effect"],
-  subText = "INTERACTIVE UI COMPONENT",
-  tagline = "Move your cursor · Click to ripple",
+export function RefractionStage({
+  text = ["Liquid", "Refraction"],
+  subText = "INTERACTIVE REFRACTION SURFACE",
+  tagline = "Move your cursor to bend the surface",
   backgroundColor = "#fafafa",
   textColor = "#1d1d1f",
-}: LiquidEffectAnimationProps) {
+}: RefractionStageProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   const generateTextImage = useCallback(() => {
@@ -100,7 +100,7 @@ export function LiquidEffectAnimation({
     script.type = "module"
     script.textContent = `
       import LiquidBackground from 'https://cdn.jsdelivr.net/npm/threejs-components@0.0.30/build/backgrounds/liquid1.min.js';
-      const canvas = document.getElementById('liquid-canvas');
+      const canvas = document.getElementById('refraction-canvas');
       if (canvas) {
         const app = LiquidBackground(canvas);
         app.loadImage('${dataUrl}');
@@ -108,14 +108,14 @@ export function LiquidEffectAnimation({
         app.liquidPlane.material.roughness = 0.45;
         app.liquidPlane.uniforms.displacementScale.value = 2;
         app.setRain(false);
-        window.__liquidApp = app;
+        window.__refractionStageApp = app;
       }
     `
     document.body.appendChild(script)
 
     return () => {
-      if (window.__liquidApp?.dispose) {
-        window.__liquidApp.dispose()
+      if (window.__refractionStageApp?.dispose) {
+        window.__refractionStageApp.dispose()
       }
       script.parentNode?.removeChild(script)
     }
@@ -125,7 +125,7 @@ export function LiquidEffectAnimation({
     <div className="fixed inset-0 w-full h-full touch-none overflow-hidden">
       <canvas
         ref={canvasRef}
-        id="liquid-canvas"
+        id="refraction-canvas"
         className="fixed inset-0 w-full h-full"
       />
     </div>
@@ -134,6 +134,6 @@ export function LiquidEffectAnimation({
 
 declare global {
   interface Window {
-    __liquidApp?: { dispose?: () => void }
+    __refractionStageApp?: { dispose?: () => void }
   }
 }

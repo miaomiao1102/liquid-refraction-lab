@@ -1,9 +1,9 @@
-import { LiquidEffectAnimation } from "@/components/ui/liquid-effect-animation"
+import { RefractionStage } from "@/components/ui/refraction-stage"
 
 export default function Home() {
   return (
     <>
-      <LiquidEffectAnimation
+      <RefractionStage
         text={["哈哈哈哈哈哈哈哈"]}
         backgroundColor="#fafafa"
         textColor="#1d1d1f"
