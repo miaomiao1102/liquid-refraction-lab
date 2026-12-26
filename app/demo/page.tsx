@@ -6,7 +6,7 @@ import { Suspense } from "react"
 
 function DemoContent() {
   const searchParams = useSearchParams()
-  const img = searchParams.get("img") || "/flower.png"
+  const img = searchParams.get("img") || `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/flower.png`
 
   useEffect(() => {
     const script = document.createElement("script")
